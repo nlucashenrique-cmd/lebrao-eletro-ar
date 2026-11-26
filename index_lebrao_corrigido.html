@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Lebrão Eletro Ar | Solicitar atendimento</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--bg:#0d131a;--panel:#17212b;--blue:#0879d9;--yellow:#ffd21f;--text:#f5f7fa;--muted:#aeb8c3;--line:#2d3a46;--green:#21a366;--red:#d94b4b}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1117,#142333);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+    .wrap{width:min(920px,94%);margin:0 auto;padding:26px 0 48px}.brand{text-align:center;margin-bottom:22px}
+    .logo{width:78px;height:78px;border-radius:18px;background:var(--yellow);color:#111;display:grid;place-items:center;font-size:38px;font-weight:900;margin:0 auto 12px}
+    h1{margin:0;color:var(--yellow);font-size:clamp(25px,5vw,36px)}.sub{color:var(--muted);margin:8px 0 0}
+    .card{background:rgba(23,33,43,.96);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 12px 32px #0003}
+    h2{font-size:21px;margin:0 0 16px;color:var(--yellow)}.intro{color:var(--muted);line-height:1.5}
+    label{display:block;font-weight:700;margin:14px 0 7px}input,select,textarea{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #465563;background:#0e171f;color:white;font:inherit;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px #0879d933}textarea{min-height:100px;resize:vertical}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.btn{border:0;border-radius:10px;padding:14px 18px;font-weight:800;font-size:15px;cursor:pointer;background:var(--yellow);color:#121820;margin-top:17px;width:100%}
+    .btn:disabled{opacity:.6;cursor:wait}.btn-blue{background:var(--blue);color:white}.btn-dark{background:#344454;color:white}
+    .notice{display:none;padding:12px;border-radius:10px;margin-top:14px;line-height:1.4}.success{display:block;background:#143d2c;color:#baf3d3}.error{display:block;background:#4b2020;color:#ffd0d0}
+    .small{font-size:13px;color:var(--muted);text-align:center;line-height:1.5}.admin-toggle{display:block;text-align:center;color:#9fb4c8;text-decoration:underline;cursor:pointer;margin:20px auto 0;background:none;border:0}
+    #adminArea{display:none}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar .btn{width:auto;flex:1;margin:0}
+    .request{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;background:#111b24}.request h3{margin:0 0 8px;color:var(--yellow)}
+    .request p{margin:6px 0;color:#d7e0e8;overflow-wrap:anywhere}.request select{margin-top:10px}
+    .tag{display:inline-block;background:#26394a;color:#dcecff;border-radius:20px;padding:4px 9px;font-size:12px}
+    a{color:#8bc8ff}@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:17px}.wrap{padding-top:18px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="brand">
+      <div class="logo" aria-label="Lebrão">L</div>
+      <h1>LEBRÃO ELETRO AR</h1>
+      <p class="sub">Serviço de qualidade e garantia</p>
+      <p class="sub">Bonito - MS e região | WhatsApp: (67) 99208-7299</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Solicitar atendimento</h2>
+        <p class="intro">Preencha seus dados e conte qual serviço precisa. Vamos entrar em contato para combinar o melhor dia e horário.</p>
+        <form id="requestForm">
+          <label for="customerName">Nome completo *</label>
+          <input id="customerName" name="customerName" autocomplete="name" required maxlength="120" placeholder="Seu nome">
+          <div class="grid">
+            <div>
+              <label for="phone">Telefone / WhatsApp *</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="(67) 99999-9999">
+            </div>
+            <div>
+              <label for="service">Tipo de serviço *</label>
+              <select id="service" name="service" required>
+                <option value="">Selecione</option>
+                <option>Elétrica</option>
+                <option>Refrigeração / Ar-condicionado</option>
+                <option>Hidráulica</option>
+                <option>Reformas e construção</option>
+                <option>Máquina de lavar e eletrodomésticos</option>
+                <option>Manutenção em geral</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+          <label for="address">Endereço / bairro *</label>
+          <input id="address" name="address" autocomplete="street-address" required maxlength="220" placeholder="Rua, número e bairro">
+          <label for="notes">Descreva o que está precisando</label>
+          <textarea id="notes" name="notes" maxlength="2000" placeholder="Conte um pouco sobre o problema ou serviço..."></textarea>
+          <button class="btn" id="sendBtn" type="submit">ENVIAR SOLICITAÇÃO</button>
+          <div id="formMessage" class="notice" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Fale diretamente conosco</h2>
+        <p class="intro">Precisa tirar uma dúvida? Entre em contato pelo WhatsApp.</p>
+        <a class="btn btn-blue" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/5567992087299" target="_blank" rel="noopener">CHAMAR NO WHATSAPP</a>
+      </section>
+
+      <button class="admin-toggle" id="showAdminBtn" type="button">Acesso administrativo</button>
+      <section class="card" id="adminArea">
+        <div id="loginPanel">
+          <h2>Área administrativa</h2>
+          <form id="loginForm">
+            <label for="adminEmail">E-mail</label>
+            <input id="adminEmail" type="email" autocomplete="username" value="nlucashenrique@gmail.com" required>
+            <label for="adminPassword">Senha do administrador</label>
+            <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Digite sua senha do Supabase">
+            <button class="btn btn-blue" id="loginBtn" type="submit">ENTRAR</button>
+            <div id="loginMessage" class="notice" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+        <div id="dashboard" style="display:none">
+          <h2>Solicitações recebidas</h2>
+          <div class="toolbar">
+            <button class="btn btn-blue" id="refreshBtn" type="button">ATUALIZAR</button>
+            <button class="btn btn-dark" id="logoutBtn" type="button">SAIR</button>
+          </div>
+          <div id="dashboardMessage" class="notice" role="status" aria-live="polite"></div>
+          <div id="requestsList"></div>
+        </div>
+      </section>
+    </main>
+    <p class="small">© Lebrão Eletro Ar — Bonito/MS e região</p>
+  </div>
+
+  <script>
+    // Configuração pública do projeto Supabase. Nunca coloque aqui uma chave service_role/secret.
+    const SUPABASE_URL = "https://ewcrfshppntgecdvxxuo.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_fsbVIZwxqv8yAEDlwlZ0TA_lt10TWGn";
+    const ADMIN_EMAIL = "nlucashenrique@gmail.com";
+
+    const $ = (id) => document.getElementById(id);
+    const showMessage = (element, message, type) => {
+      element.textContent = message;
+      element.className = "notice " + type;
+    };
+    const clearMessage = (element) => {
+      element.textContent = "";
+      element.className = "notice";
+    };
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    }[char]));
+
+    let db = null;
+    let supabaseReady = false;
+
+    try {
+      if (!window.supabase || !window.supabase.createClient) {
+        throw new Error("A biblioteca do Supabase não carregou. Verifique sua conexão com a internet.");
+      }
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      supabaseReady = true;
+    } catch (error) {
+      console.error(error);
+      showMessage($("formMessage"), error.message || "Não foi possível iniciar o aplicativo.", "error");
+      $("sendBtn").disabled = true;
+      $("loginBtn").disabled = true;
+    }
+
+    $("requestForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!supabaseReady) return;
+      const button = $("sendBtn");
+      const message = $("formMessage");
+      clearMessage(message);
+      button.disabled = true;
+      button.textContent = "ENVIANDO...";
+      const record = {
+        customer_name: $("customerName").value.trim(),
+        phone: $("phone").value.trim(),
+        address: $("address").value.trim(),
+        service: $("service").value,
+        notes: $("notes").value.trim(),
+        status: "Pendente"
+      };
+      try {
+        const { error } = await db.from("appointments").insert([record]);
+        if (error) throw error;
+        $("requestForm").reset();
+        showMessage(message, "Solicitação enviada com sucesso! Em breve entraremos em contato para combinar o atendimento.", "success");
+      } catch (error) {
+        console.error(error);
+        showMessage(message, "Não foi possível enviar. Confira sua conexão e tente novamente. Detalhe: " + (error.message || "erro desconhecido"), "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "ENVIAR SOLICITAÇÃO";
+      }
+    });
+
+    $("showAdminBtn").addEventListener("click", () => {
+      const area = $("adminArea");
+      area.style.display = area.style.display === "block" ? "none" : "block";
+      if (area.style.display === "block") area.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+
+    $("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!supabaseReady) return;
+      const button = $("loginBtn");
+      const message = $("loginMessage");
+      clearMessage(message);
+      button.disabled = true;
+      button.textContent = "ENTRANDO...";
+      const email = $("adminEmail").value.trim();
+      const password = $("adminPassword").value;
+      try {
+        if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+          throw new Error("Use o e-mail autorizado do administrador.");
+        }
+        const { data, error } = await db.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        if (!data.user || data.user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+          await db.auth.signOut();
+          throw new Error("Este usuário não tem permissão de administrador.");
+        }
+        $("loginPanel").style.display = "none";
+        $("dashboard").style.display = "block";
+        $("adminPassword").value = "";
+        await loadRequests();
+      } catch (error) {
+        console.error(error);
+        showMessage(message, "Não foi possível entrar: " + (error.message || "verifique e-mail e senha."), "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "ENTRAR";
+      }
+    });
+
+    async function loadRequests() {
+      const list = $("requestsList");
+      const message = $("dashboardMessage");
+      list.innerHTML = "";
+      clearMessage(message);
+      try {
+        const { data, error } = await db.from("appointments")
+          .select("id, customer_name, phone, address, service, notes, status, created_at")
+          .order("created_at", { ascending: false });
+        if (error) throw error;
+        if (!data || data.length === 0) {
+          list.innerHTML = '<p class="intro">Ainda não há solicitações recebidas.</p>';
+          return;
+        }
+        data.forEach((item) => {
+          const article = document.createElement("article");
+          article.className = "request";
+          const date = item.created_at ? new Date(item.created_at).toLocaleString("pt-BR") : "Data não informada";
+          const phoneDigits = String(item.phone || "").replace(/\D/g, "");
+          const phoneLink = phoneDigits ? `https://wa.me/55${phoneDigits}` : "";
+          article.innerHTML = `
+            <h3>${escapeHtml(item.customer_name)}</h3>
+            <p><span class="tag">${escapeHtml(item.status || "Pendente")}</span></p>
+            <p><strong>Telefone:</strong> ${escapeHtml(item.phone)} ${phoneLink ? `— <a href="${phoneLink}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</p>
+            <p><strong>Endereço:</strong> ${escapeHtml(item.address)}</p>
+            <p><strong>Serviço:</strong> ${escapeHtml(item.service)}</p>
+            <p><strong>Descrição:</strong> ${escapeHtml(item.notes || "Não informada")}</p>
+            <p class="small" style="text-align:left">Recebido em: ${escapeHtml(date)}</p>
+            <label for="status-${escapeHtml(item.id)}">Atualizar situação</label>
+            <select id="status-${escapeHtml(item.id)}">
+              ${["Pendente","Confirmado","Concluído","Cancelado"].map(status => `<option value="${status}" ${item.status === status ? "selected" : ""}>${status}</option>`).join("")}
+            </select>
+            <button class="btn btn-blue" type="button" data-update-id="${escapeHtml(item.id)}">SALVAR SITUAÇÃO</button>
+          `;
+          list.appendChild(article);
+        });
+        list.querySelectorAll("[data-update-id]").forEach((button) => {
+          button.addEventListener("click", async () => {
+            const id = button.getAttribute("data-update-id");
+            const status = document.getElementById("status-" + id).value;
+            button.disabled = true;
+            button.textContent = "SALVANDO...";
+            try {
+              const { error } = await db.from("appointments").update({ status }).eq("id", id);
+              if (error) throw error;
+              showMessage(message, "Situação atualizada.", "success");
+              await loadRequests();
+            } catch (error) {
+              console.error(error);
+              showMessage(message, "Não foi possível atualizar: " + (error.message || "erro desconhecido"), "error");
+              button.disabled = false;
+              button.textContent = "SALVAR SITUAÇÃO";
+            }
+          });
+        });
+      } catch (error) {
+        console.error(error);
+        showMessage(message, "Erro ao carregar solicitações. Confira se a tabela e as permissões do Supabase estão configuradas. " + (error.message || ""), "error");
+      }
+    }
+
+    $("refreshBtn").addEventListener("click", loadRequests);
+    $("logoutBtn").addEventListener("click", async () => {
+      try { await db.auth.signOut(); } catch (error) { console.error(error); }
+      $("dashboard").style.display = "none";
+      $("loginPanel").style.display = "block";
+      clearMessage($("loginMessage"));
+      showMessage($("loginMessage"), "Você saiu da área administrativa.", "success");
+    });
+
+    // Se já houver uma sessão válida neste navegador, abre o painel.
+    (async () => {
+      if (!supabaseReady) return;
+      try {
+        const { data } = await db.auth.getSession();
+        const user = data && data.session && data.session.user;
+        if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+          $("loginPanel").style.display = "none";
+          $("dashboard").style.display = "block";
+          await loadRequests();
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>
